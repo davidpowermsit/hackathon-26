@@ -32,7 +32,7 @@ def run(client: Wikibee, target: str, keywords: list[str]) -> tuple[bool, int]:
             return False, steps
         page_title, anchor_text, wiki_page = result
         steps += 1
-        # BUG: the anchor_text dosen't always match the new page's title
+
         if anchor_text.lower() in keywords:
             keywords.remove(anchor_text.lower())
 
