@@ -10,6 +10,12 @@ class Wikibee:
     def close(self) -> None:
         self.client.close()
 
+    def __enter__(self) -> "Wikibee":
+        return self
+
+    def __exit__(self, *exc_info: object) -> None:
+        self.close()
+
     def get_links_on_page(self, url: str) -> tuple[str, list[tuple[str, str]]]:
         """
         TODO: Is page_title needed, or can we remove it?

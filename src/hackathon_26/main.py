@@ -7,9 +7,7 @@ TARGETS = ["Ford Mustang", "Blue whale", "Cosmic ray", "Pizza", "Eiffel Tower", 
 
 
 def main() -> None:
-    wikiclient = Wikibee()
-
-    try:
+    with Wikibee() as wikiclient:
         while True:
             display.intro()
             username = io.prompt_text("\nPlease enter your username: ")
@@ -55,8 +53,6 @@ def main() -> None:
             exit_game = io.prompt_bool("\nWould you like to play again? (y/n): ")
             if exit_game == "n":
                 break
-    finally:
-        wikiclient.close()
 
 
 if __name__ == "__main__":
