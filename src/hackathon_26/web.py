@@ -3,13 +3,18 @@ from bs4 import BeautifulSoup
 
 
 class Wikibee:
+    def __init__(self) -> None:
+        headers = {"User-Agent": "MSITSEPHACK26 (davidpowermsit@gmail.com)"}
+        self.client = httpx.Client(headers=headers, follow_redirects=True)
+
+    def close(self) -> None:
+        self.client.close()
+
     def get_links_on_page(self, url: str) -> tuple[str, list[tuple[str, str]]]:
         """
         TODO: Is page_title needed, or can we remove it?
         """
-        headers = {"User-Agent": "MSITSEPHACK26 (davidpowermsit@gmail.com)"}
-        with httpx.Client(headers=headers, follow_redirects=True) as client:
-            response = client.get(url)
+        response = self.client.get(url)
 
         soup = BeautifulSoup(response.content, "html.parser")
 
